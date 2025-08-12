@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PulseFit — Your Neighborhood Gym</title>
+  <meta name="description" content="PulseFit Gym — state-of-the-art equipment, classes, trainers, and flexible membership plans." />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --accent:#ff6b6b;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:16px;
+      --container:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071027 0%, var(--bg) 60%);color:#e6eef8}
+    a{color:inherit}
+
+    .wrap{max-width:var(--container);margin:0 auto;padding:28px}
+
+    /* Header */
+    header{position:sticky;top:12px;z-index:50;background:linear-gradient(180deg, rgba(10,12,16,0.6), rgba(10,12,16,0.2));backdrop-filter:blur(6px);border-radius:12px;padding:14px}
+    .nav{display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffb86b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#061021}
+    nav ul{display:flex;gap:10px;list-style:none;padding:0;margin:0}
+    nav li{font-weight:600;color:var(--muted)}
+    .cta{background:linear-gradient(90deg,var(--accent),#ff9a9a);padding:10px 14px;border-radius:10px;color:#061021;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:56px 0}
+    .hero-left h1{font-size:clamp(28px,4vw,48px);margin:0 0 12px}
+    .lead{color:var(--muted);line-height:1.6;margin-bottom:18px}
+    .features{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{background:var(--glass);padding:10px 12px;border-radius:999px;color:#cfe6ff;font-weight:700;font-size:13px}
+
+    .hero-right{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    .stats{display:flex;gap:16px;justify-content:space-between}
+    .stat{flex:1;text-align:center}
+    .stat strong{display:block;font-size:20px}
+
+    /* Sections */
+    section{padding:48px 0}
+    h2{margin:0 0 8px}
+    .section-sub{color:var(--muted);margin-bottom:18px}
+
+    /* Facilities grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+    .card h3{margin:0 0 6px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Services horizontal */
+    .services{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+    .service{min-width:260px}
+
+    /* Plans */
+    .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .price{font-size:28px;font-weight:800;margin:8px 0}
+    .plan-features{color:var(--muted);font-size:14px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#061021;font-weight:700;text-decoration:none;margin-top:12px}
+
+    /* FAQ/contact */
+    .contact-row{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    label{display:block;font-weight:700;margin-bottom:6px}
+    input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* Utilities */
+    .center{display:flex;align-items:center;justify-content:center}
+    .hidden{display:none}
+
+    /* Reveal animation */
+    .reveal{opacity:0;transform:translateY(12px);transition:all 700ms cubic-bezier(.2,.9,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .contact-row{grid-template-columns:1fr}
+      nav ul{display:none}
+      header{padding:10px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">PF</div>
+          <div>
+            <div style="font-weight:800">PulseFit</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px">Strength • Sweat • Success</div>
+          </div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#plans">Plans</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="cta" href="#plans">Join Now</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Train smart. Train hard. Transform.</h1>
+          <p class="lead">PulseFit brings state-of-the-art equipment, certified trainers, and energizing classes — all under one roof. Whether you're aiming for strength, weight loss, or overall wellness, we have a plan for you.</p>
+          <div class="features">
+            <div class="pill">24/7 Access</div>
+            <div class="pill">Free Trial</div>
+            <div class="pill">Personal Training</div>
+            <div class="pill">Nutrition Support</div>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div>
+              <div style="font-size:13px;color:var(--muted)">Next Open Class</div>
+              <div style="font-weight:800">HIIT Blast — Today • 6:00 PM</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:13px;color:var(--muted)">Current Offers</div>
+              <div style="font-weight:800;color:#fff">Flat 20% off 3-month plan</div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>150+</strong>
+              <div style="color:var(--muted);font-size:13px">Machines & Free Weights</div>
+            </div>
+            <div class="stat">
+              <strong>40+</strong>
+              <div style="color:var(--muted);font-size:13px">Weekly Classes</div>
+            </div>
+            <div class="stat">
+              <strong>25</strong>
+              <div style="color:var(--muted);font-size:13px">Certified Trainers</div>
+            </div>
+          </div>
+
+        </aside>
+      </section>
+
+      <section id="facilities" class="reveal">
+        <h2>Facilities</h2>
+        <div class="section-sub">Everything you need to reach your goals — clean, modern, and safe.</div>
+        <div class="grid">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3" alt="cardio area">
+            <h3>Cardio Zone</h3>
+            <p>Treadmills, rowers, ellipticals, and heart-rate tracking for performance training.</p>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3" alt="recovery">
+            <h3>Recovery & Sauna</h3>
+            <p>Post-workout recovery lounge, infrared sauna, and cold-plunge options (coming soon).</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="services" class="reveal">
+        <h2>Services</h2>
+        <div class="section-sub">Personalised support so you can train with confidence.</div>
+        <div class="services">
+          <div class="card service">
+            <h3>Personal Training</h3>
+            <p class="plan-features">One-on-one coaching, progress tracking, and custom programs for every goal.</p>
+          </div>
+          <div class="card service">
+            <h3>Nutrition Coaching</h3>
+            <p class="plan-features">Macro plans, meal prep guides, and supplement advice from certified coaches.</p>
+          </div>
+          <div class="card service">
+            <h3>Small Group Training</h3>
+            <p class="plan-features">Motivating sessions with peers — structured, safe, and fun.</p>
+          </div>
+          <div class="card service">
+            <h3>Online Coaching</h3>
+            <p class="plan-features">Virtual programming, video technique checks, and weekly check-ins.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="plans" class="reveal">
+        <h2>Membership Plans</h2>
+        <div class="section-sub">Flexible plans to fit your lifestyle. Toggle between Monthly and Yearly billing.</div>
+
+        <div style="margin-bottom:12px">
+          <label style="display:inline-block;margin-right:8px;font-weight:700">Billing</label>
+          <select id="billingToggle" style="width:140px">
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly (best value)</option>
+          </select>
+        </div>
+
+        <div class="plans">
+          <article class="card plan" data-month="999" data-year="9990">
+            <h3>Basic</h3>
+            <div class="price">₹<span class="amount">999</span></div>
+            <div class="plan-features">Access to gym equipment • Shared locker • Free Wi-Fi</div>
+            <a class="btn" href="#contact">Get Started</a>
+          </article>
+
+          <article class="card plan" data-month="1999" data-year="19990">
+            <h3>Pro</h3>
+            <div class="price">₹<span class="amount">1999</span></div>
+            <div class="plan-features">Everything in Basic + unlimited classes • 1 PT session/month</div>
+            <a class="btn" href="#contact">Join Pro</a>
+          </article>
+
+          <article class="card plan" data-month="3499" data-year="34990">
+            <h3>Elite</h3>
+            <div class="price">₹<span class="amount">3499</span></div>
+            <div class="plan-features">All Pro benefits + 4 PT sessions/month • Nutrition plan</div>
+            <a class="btn" href="#contact">Go Elite</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <h2>Contact & Free Trial</h2>
+        <div class="section-sub">Book a free trial session or ask a question — we’ll get back within one business day.</div>
+        <div class="contact-row">
+          <div>
+            <form id="contactForm">
+              <label for="name">Name</label>
+              <input id="name" required placeholder="Your name" />
+              <label for="email">Email</label>
+              <input id="email" type="email" required placeholder="you@example.com" />
+              <label for="service">Interested In</label>
+              <select id="service">
+                <option>Personal Training</option>
+                <option>Group Classes</option>
+                <option>Membership</option>
+                <option>Nutrition</option>
+              </select>
+              <label for="msg">Message</label>
+              <textarea id="msg" rows="4" placeholder="Tell us a little about your goals"></textarea>
+              <div style="margin-top:12px">
+                <button class="btn" type="submit">Request Free Trial</button>
+              </div>
+            </form>
+          </div>
+          <aside class="card center">
+            <div>
+              <h3 style="margin-top:0">PulseFit Studio</h3>
+              <div style="color:var(--muted);margin-bottom:8px">123 Wellness Ave, FitCity • Open 24/7</div>
+              <div style="margin-bottom:6px"><strong>Phone:</strong> +91 98765 43210</div>
+              <div><strong>Email:</strong> hello@pulsefit.example</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="reveal">
+        <h2>Why members love us</h2>
+        <div class="section-sub">Real results, supportive community, and an energizing atmosphere.</div>
+        <div class="grid">
+          <div class="card">
+            <h3>"Friendly trainers & great equipment"</h3>
+            <p class="plan-features">"I dropped 8kg and gained strength in 3 months. Trainers are supportive and the community is motivating." — Priya</p>
+          </div>
+          <div class="card">
+            <h3>"Value for money"</h3>
+            <p class="plan-features">"The Pro plan fits my schedule and I love the variety of classes." — Ankit</p>
+          </div>
+          <div class="card">
+            <h3>"Clean and safe"</h3>
+            <p class="plan-features">"Locker rooms are spotless and equipment maintained regularly." — Saira</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> PulseFit Gym. All rights reserved.</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Small helpers: reveal on scroll and pricing toggle
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal animation using IntersectionObserver
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('visible');
+      });
+    },{threshold:0.12});
+    reveals.forEach(r=>io.observe(r));
+
+    // Pricing toggle
+    const billing = document.getElementById('billingToggle');
+    function updatePricing(){
+      const mode = billing.value; // monthly or yearly
+      document.querySelectorAll('.plan').forEach(p=>{
+        const month = p.getAttribute('data-month');
+        const year = p.getAttribute('data-year');
+        const amount = mode === 'monthly' ? month : year;
+        // Format with commas for readability
+        p.querySelector('.amount').textContent = Number(amount).toLocaleString('en-IN');
+      });
+    }
+    billing.addEventListener('change', updatePricing);
+    updatePricing();
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+    // Tiny form handler (no backend) — show a friendly message
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value || 'Friend';
+      alert(`Thanks ${name}! We received your request. We'll reach out soon.`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
